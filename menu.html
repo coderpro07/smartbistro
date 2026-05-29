@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Table {{ table.table_number }} Menu | SmartBistro{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Table {{ table.table_number }} Digital Menu</h1>
+    <p>Choose menu items and submit the order directly to the kitchen display system.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="grid two">
+            <div>
+                {% for category in categories %}
+                    <h2>{{ category.name }}</h2>
+                    <div class="menu-list">
+                    {% for item in category.menu_items.all %}
+                        {% if item.is_available %}
+                        <article class="menu-item">
+                            <div>
+                                <h3>{{ item.name }}</h3>
+                                <p>{{ item.description }}</p>
+                                <strong>${{ item.price }}</strong>
+                            </div>
+                            <label>Qty
+                                <input type="number" name="qty_{{ item.id }}" value="0" min="0" max="20">
+                            </label>
+                        </article>
+                        {% endif %}
+                    {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="sticky-panel">
+                <h2>Customer Details</h2>
+                {{ form.as_p }}
+                <button class="primary" type="submit">Place Order</button>
+            </div>
+        </div>
+    </form>
+</section>
+{% endblock %}

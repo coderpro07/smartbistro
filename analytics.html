@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Analytics | SmartBistro{% endblock %}
+{% block content %}
+<h1>Analytics Dashboard</h1>
+<section class="grid three">
+    <div class="metric card"><span>{{ orders_today }}</span><p>Orders Today</p></div>
+    <div class="metric card"><span>${{ total_sales }}</span><p>Sales Today</p></div>
+    <div class="metric card"><span>{{ status_breakdown|length }}</span><p>Active Status Groups</p></div>
+</section>
+<section class="grid two">
+    <div class="card">
+        <h2>Order Status Breakdown</h2>
+        <table><thead><tr><th>Status</th><th>Total</th></tr></thead><tbody>
+        {% for row in status_breakdown %}<tr><td>{{ row.status }}</td><td>{{ row.total }}</td></tr>{% endfor %}
+        </tbody></table>
+    </div>
+    <div class="card">
+        <h2>Top Ordered Items</h2>
+        <table><thead><tr><th>Item</th><th>Quantity</th></tr></thead><tbody>
+        {% for item in top_items %}<tr><td>{{ item.menu_item__name }}</td><td>{{ item.total_qty }}</td></tr>{% endfor %}
+        </tbody></table>
+    </div>
+</section>
+{% endblock %}

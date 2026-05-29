@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Kitchen Display | SmartBistro{% endblock %}
+{% block content %}
+<h1>Kitchen Display System</h1>
+<section class="order-board">
+{% for order in orders %}
+    <article class="card order-card status-{{ order.status|lower }}">
+        <h2>Order #{{ order.id }}</h2>
+        <p>{{ order.table }} | {{ order.created_at|date:'H:i' }} | <strong>{{ order.get_status_display }}</strong></p>
+        <ul>
+        {% for item in order.items.all %}
+            <li>{{ item.quantity }} x {{ item.menu_item.name }}</li>
+        {% endfor %}
+        </ul>
+        {% if order.notes %}<p class="note">Note: {{ order.notes }}</p>{% endif %}
+        <div class="button-row">
+            <a class="button" href="{% url 'restaurant:update_order_status' order.id 'PREPARING' %}">Preparing</a>
+            <a class="button" href="{% url 'restaurant:update_order_status' order.id 'READY' %}">Ready</a>
+            <a class="button" href="{% url 'restaurant:update_order_status' order.id 'SERVED' %}">Served</a>
+        </div>
+    </article>
+{% empty %}
+    <p>No active kitchen orders.</p>
+{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Inventory | SmartBistro{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Inventory Dashboard</h1>
+    <table>
+        <thead><tr><th>Item</th><th>Stock</th><th>Reorder Level</th><th>Supplier</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for item in inventory_items %}
+            <tr class="{% if item.is_low_stock %}low-stock{% endif %}">
+                <td>{{ item.name }}</td>
+                <td>{{ item.current_stock }} {{ item.unit }}</td>
+                <td>{{ item.reorder_level }} {{ item.unit }}</td>
+                <td>{{ item.supplier_name|default:'-' }}</td>
+                <td>{% if item.is_low_stock %}Low stock{% else %}OK{% endif %}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

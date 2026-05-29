@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Home | SmartBistro{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>SmartBistro Restaurant Management System</h1>
+        <p>A unified platform for QR ordering, kitchen coordination, inventory monitoring, reservations and restaurant analytics.</p>
+        <a class="primary button" href="{% url 'restaurant:reservations' %}">Book a Table</a>
+    </div>
+</section>
+
+<section class="grid two">
+    <div class="card">
+        <h2>QR/Table Ordering Demo</h2>
+        <p>Select a table below to simulate scanning a QR code and placing a customer order.</p>
+        <div class="table-links">
+            {% for table in tables %}
+                <a href="{% url 'restaurant:menu_by_table' table.qr_code %}">Table {{ table.table_number }}</a>
+            {% empty %}
+                <p>No tables found. Run <code>python manage.py seed_demo</code>.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="card">
+        <h2>Featured Menu Items</h2>
+        <ul class="simple-list">
+            {% for item in featured_items %}
+                <li><strong>{{ item.name }}</strong> — ${{ item.price }} <span>{{ item.description }}</span></li>
+            {% empty %}
+                <li>No featured items yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

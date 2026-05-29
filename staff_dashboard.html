@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Staff Dashboard | SmartBistro{% endblock %}
+{% block content %}
+<h1>Staff Dashboard</h1>
+<section class="grid three">
+    <div class="card">
+        <h2>Active Orders</h2>
+        <ul class="simple-list">
+        {% for order in active_orders %}
+            <li><strong>#{{ order.id }}</strong> {{ order.table }} — {{ order.get_status_display }} — ${{ order.total }}</li>
+        {% empty %}<li>No active orders.</li>{% endfor %}
+        </ul>
+    </div>
+    <div class="card">
+        <h2>Low Stock Alerts</h2>
+        <ul class="simple-list alert-list">
+        {% for item in low_stock %}
+            <li>{{ item.name }}: {{ item.current_stock }} {{ item.unit }}</li>
+        {% empty %}<li>No low-stock alerts.</li>{% endfor %}
+        </ul>
+    </div>
+    <div class="card">
+        <h2>Pending Reservations</h2>
+        <ul class="simple-list">
+        {% for booking in pending_reservations %}
+            <li>{{ booking.customer_name }} — {{ booking.booking_time|date:'d M Y H:i' }}</li>
+        {% empty %}<li>No pending reservations.</li>{% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Table Summary</h2>
+    <table>
+        <thead><tr><th>Status</th><th>Total Tables</th></tr></thead>
+        <tbody>
+        {% for row in table_summary %}
+            <tr><td>{{ row.status }}</td><td>{{ row.total }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

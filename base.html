@@ -1,0 +1,44 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}SmartBistro{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'restaurant/styles.css' %}">
+    <script defer src="{% static 'restaurant/app.js' %}"></script>
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="{% url 'restaurant:home' %}">SmartBistro</a>
+    <nav>
+        <a href="{% url 'restaurant:home' %}">Home</a>
+        <a href="{% url 'restaurant:reservations' %}">Reservations</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'restaurant:staff_dashboard' %}">Staff Dashboard</a>
+            <a href="{% url 'restaurant:kitchen_display' %}">Kitchen</a>
+            <a href="{% url 'restaurant:inventory_dashboard' %}">Inventory</a>
+            <a href="{% url 'restaurant:analytics_dashboard' %}">Analytics</a>
+            <form method="post" action="{% url 'logout' %}" class="logout-form">{% csrf_token %}<button type="submit">Logout</button></form>
+        {% else %}
+            <a href="{% url 'login' %}">Staff Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="container">
+    {% if messages %}
+        <section class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </section>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <p>SmartBistro Restaurant Management System | SENG205 Software Engineering Project</p>
+</footer>
+</body>
+</html>

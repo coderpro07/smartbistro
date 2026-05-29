@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Staff Login | SmartBistro{% endblock %}
+{% block content %}
+<section class="card narrow">
+    <h1>Staff Login</h1>
+    <p>Use the staff account created with <code>python manage.py createsuperuser</code> or demo user <code>staff / StaffPass123</code> after seeding.</p>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="primary" type="submit">Login</button>
+    </form>
+</section>
+{% endblock %}
